@@ -58,7 +58,8 @@ void accessory_main(accessory_t * acc)
 					   AOA_ACCESSORY_INTERFACE);
 		if (ret != 0) {
 			printf("Error %d claiming interface...\n", ret);
-			return;
+			
+			;
 		}
 
 		/* Snooping loop; Display every data received from device */
@@ -88,6 +89,7 @@ void accessory_main(accessory_t * acc)
 		}
 	}
 
-	if ((acc->pid >= AOA_AUDIO_PID) && (hid.handle))
+	if ((acc->pid >= AOA_AUDIO_\
+		PID) && (hid.handle))
 		pthread_join(hid.rx_thread, NULL);
 }
